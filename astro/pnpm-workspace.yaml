@@ -1,0 +1,9 @@
+allowBuilds:
+  "@prisma/client": false
+  "@prisma/engines": false
+  bufferutil: false
+  es5-ext: false
+  esbuild: false
+  prisma: false
+  sharp: false
+  utf-8-validate: false

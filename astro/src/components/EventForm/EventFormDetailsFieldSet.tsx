@@ -1,5 +1,5 @@
 import type { Event } from "@prisma/client";
-import { TbDownload } from "solid-icons/tb";
+import { TbOutlineDownload } from "solid-icons/tb";
 import { Show, createSignal, type Setter } from "solid-js";
 import type { RouterOutput } from "~/server/router";
 import { api } from "~/services/api";
@@ -61,7 +61,7 @@ const EventFormDetailsFieldSet = (props: {
                 onClick={handleCompetitionFetch}
                 class="absolute inset-y-0 right-0 rounded-r-md bg-blue-700 px-2 text-white hover:bg-blue-800"
               >
-                <TbDownload class="h-5 w-5" />
+                <TbOutlineDownload class="h-5 w-5" />
               </button>
             </div>
           </div>

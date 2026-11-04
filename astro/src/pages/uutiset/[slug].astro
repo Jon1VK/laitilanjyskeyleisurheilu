@@ -6,7 +6,9 @@ import Layout from "~/layouts/Layout.astro";
 
 const slug = Astro.params.slug as string;
 const news = await PrismaNews.findUnique({ where: { slug } });
-if (!news) return Astro.redirect("/404");
+if (!news) {
+  return Astro.redirect("/404");
+}
 ---
 
 <Layout title={news.title}>

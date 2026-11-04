@@ -78,7 +78,7 @@ Docker is needed to develop the application. Install instructions for Docker can
 
 ```mermaid
 flowchart LR
-    client(Client) <--localhost:3000--> astro(Astro)
+    client(Client) <--localhost:4321--> astro(Astro)
     client <--localhost:5555--> prisma_studio(Prisma Studio)
     client <--localhost:8080--> adminer(Adminer)
     subgraph Docker Compose Network

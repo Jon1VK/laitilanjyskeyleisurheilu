@@ -7,7 +7,9 @@ import { formattedDateTimePeriod } from "~/utils/dates";
 
 const slug = Astro.params.slug as string;
 const event = await PrismaEvent.findUniqueWithOccurrences(slug);
-if (!event) return Astro.redirect("/404");
+if (!event) {
+  return Astro.redirect("/404");
+}
 ---
 
 <Layout title={event.title}>

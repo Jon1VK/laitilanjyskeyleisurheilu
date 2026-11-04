@@ -3,10 +3,11 @@ import type { FetchCreateContextFnOptions } from "@trpc/server/adapters/fetch";
 import { auth } from "~/auth/auth";
 import { transformer } from "~/utils/trpcTransformer";
 import { prisma } from "../db/prisma";
+import type { ExtendedUser } from "../models";
 
 export const createContext = async ({ req }: FetchCreateContextFnOptions) => {
-  const session = await auth.api.getSession(req);
-  return { user: session?.user, prisma };
+  const session = await auth.api.getSession({ headers: req.headers });
+  return { user: session?.user as ExtendedUser | undefined, prisma };
 };
 
 export type Context = inferAsyncReturnType<typeof createContext>;

@@ -1,6 +1,6 @@
 import solidJs from "@astrojs/solid-js";
-import tailwind from "@astrojs/tailwind";
-import vercel from "@astrojs/vercel/serverless";
+import vercel from "@astrojs/vercel";
+import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
 
@@ -8,7 +8,7 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   output: "server",
   adapter: vercel(),
-  integrations: [solidJs(), tailwind(), icon()],
+  integrations: [solidJs(), icon()],
   prefetch: true,
   vite: {
     ssr: {
@@ -21,6 +21,7 @@ export default defineConfig({
         },
       },
     },
+    plugins: [tailwindcss()],
   },
   server: {
     host: true,

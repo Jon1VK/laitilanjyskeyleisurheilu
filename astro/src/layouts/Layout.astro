@@ -3,6 +3,7 @@ import { UserStore } from "~/auth";
 import { Login, MainNavigation, UserNavigation } from "~/components";
 import { Icon } from "astro-icon/components";
 import { titleize } from "~/utils/strings";
+import "../styles/global.css";
 
 export interface Props {
   title?: string;
@@ -47,7 +48,7 @@ const user = Astro.locals.user;
   </head>
 
   <!-- BODY -->
-  <body class="relative flex min-h-[100vh] flex-col bg-slate-50">
+  <body class="relative flex min-h-screen flex-col bg-slate-50">
     <!-- USER STORE -->
     <UserStore user={user} client:only="solid-js" />
 
@@ -59,12 +60,12 @@ const user = Astro.locals.user;
     </div>
 
     <!-- HEADER -->
-    <header class="relative bg-red-500 font-display">
+    <header class="font-display relative bg-red-500">
       <!-- HEADER HERO IMAGE -->
       <div class="absolute inset-0">
         <slot name="hero-image" />
         <div
-          class="absolute inset-0 bg-black/25 bg-gradient-to-br from-yellow-900/60 to-blue-900/60 mix-blend-multiply"
+          class="bg-linear-to-br absolute inset-0 bg-black/25 from-yellow-900/60 to-blue-900/60 mix-blend-multiply"
           aria-hidden="true"
         >
         </div>

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-display: "graduate", cursive;
+}
+
+@source inline("object-[50%_{0..100..10}%]");

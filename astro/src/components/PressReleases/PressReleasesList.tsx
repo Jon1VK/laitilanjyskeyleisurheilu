@@ -1,6 +1,6 @@
 import type { PressRelease } from "@prisma/client";
 import { HiOutlineTrash, HiSolidPencilSquare } from "solid-icons/hi";
-import { TbMail } from "solid-icons/tb";
+import { TbOutlineMail } from "solid-icons/tb";
 import { For, Show, createSignal } from "solid-js";
 import { useAuth } from "~/auth";
 import Modal from "../Modal";
@@ -24,7 +24,7 @@ const PressReleasesList = () => {
           {(pressRelease) => (
             <div class="relative focus-within:bg-gray-50 hover:bg-gray-100">
               <div class="flex w-full items-center p-6 font-medium text-blue-700">
-                <TbMail class="h-7 w-7" />
+                <TbOutlineMail class="h-7 w-7" />
                 <time class="ml-3 first-letter:uppercase">
                   {new Date(pressRelease.sendDate).toLocaleDateString("fi", {
                     timeZone: "Europe/Helsinki",
