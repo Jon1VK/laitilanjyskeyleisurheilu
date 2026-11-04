@@ -4,6 +4,8 @@ import { Icon } from "astro-icon/components";
 import { AthleteDetails } from "~/components";
 import Layout from "~/layouts/Layout.astro";
 
+const isTrue = true;
+if (isTrue) return Astro.redirect("/404");
 const slug = Astro.params.slug as string;
 const athleteProfile = await PrismaAthleteProfile.findUniqueWithAthlete(slug);
 if (!athleteProfile) return Astro.redirect("/404");
