@@ -19,9 +19,7 @@ const EventFormDetailsFieldSet = (props: {
   let competionUrlInput: HTMLInputElement | undefined;
   const handleCompetitionFetch = async () => {
     const url = competionUrlInput?.value || "";
-    console.log("Fetching competition data for URL:", url);
     const competition = await api.event.fetchCompetitionData.query({ url });
-    console.log("Fetched competition data:", competition);
     props.setCompetition(competition || "Not found");
   };
   const competitionStartDate = () => {

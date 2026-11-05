@@ -20,7 +20,10 @@ const useAuth = () => ({
   isAdmin,
   isAthlete,
   signIn: authClient.signIn.social,
-  signOut: authClient.signOut,
+  signOut: async () => {
+    await authClient.signOut();
+    window.location.reload();
+  },
 });
 
 export default useAuth;

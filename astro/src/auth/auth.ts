@@ -6,17 +6,11 @@ export const auth = betterAuth({
     google: {
       clientId: import.meta.env.GOOGLE_CLIENT_ID,
       clientSecret: import.meta.env.GOOGLE_CLIENT_SECRET,
-      mapProfileToUser: async (profile) => {
-        const dbUser = await PrismaUser.findUnique({
-          where: { email: profile.email },
-        });
-        const { id: _, ...rest } = dbUser ?? {};
-        return {
-          ...profile,
-          ...rest,
-          image: profile.picture,
-        };
-      },
+      overrideUserInfoOnSignIn: true,
+      mapProfileToUser: (profile) => ({
+        ...profile,
+        image: profile.picture,
+      }),
     },
   },
   user: {
@@ -27,17 +21,48 @@ export const auth = betterAuth({
       },
       isAdmin: {
         type: "boolean",
-        defaultValue: false,
         input: false,
       },
       isAthlete: {
         type: "boolean",
-        defaultValue: false,
         input: false,
       },
       image: {
         type: "string",
         input: false,
+      },
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => {
+          const dbUser = await PrismaUser.findUnique({
+            where: { email: user.email },
+          });
+          return {
+            data: {
+              ...user,
+              isAdmin: dbUser?.isAdmin ?? false,
+              isAthlete: dbUser?.isAthlete ?? false,
+            },
+          };
+        },
+      },
+      update: {
+        before: async (user) => {
+          if (!user.email) return;
+          const dbUser = await PrismaUser.findUnique({
+            where: { email: user.email },
+          });
+          return {
+            data: {
+              ...user,
+              isAdmin: dbUser?.isAdmin ?? false,
+              isAthlete: dbUser?.isAthlete ?? false,
+            },
+          };
+        },
       },
     },
   },
