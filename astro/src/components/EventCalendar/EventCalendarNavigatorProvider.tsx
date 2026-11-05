@@ -54,13 +54,15 @@ const createEventCalendarNavigator = (
       startDate: getMonthStartDate(year(), month()),
       endDate: getMonthEndDate(year(), month()),
     }),
-    (query) => api.event.getAll.query(query)
+    (query) => api.event.getAll.query(query),
+    {
+      initialValue: initialEvents,
+      ssrLoadFrom: "initial",
+    }
   );
 
   const eventsByDate = createMemo(() => {
-    const events = eventsResource.loading
-      ? initialEvents
-      : (eventsResource() as Event[]);
+    const events = eventsResource.loading ? initialEvents : eventsResource();
     const monthDates = getMonthDates(year(), month());
     return mapEventsByDate(events, monthDates);
   });
