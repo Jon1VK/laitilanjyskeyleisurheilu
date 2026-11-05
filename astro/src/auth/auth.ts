@@ -10,9 +10,10 @@ export const auth = betterAuth({
         const dbUser = await PrismaUser.findUnique({
           where: { email: profile.email },
         });
+        const { id: _, ...rest } = dbUser ?? {};
         return {
           ...profile,
-          ...dbUser,
+          ...rest,
           image: profile.picture,
         };
       },
@@ -26,12 +27,12 @@ export const auth = betterAuth({
       },
       isAdmin: {
         type: "boolean",
-        default: false,
+        defaultValue: false,
         input: false,
       },
       isAthlete: {
         type: "boolean",
-        default: false,
+        defaultValue: false,
         input: false,
       },
       image: {

@@ -105,10 +105,10 @@ docker compose build
 
 ```sh
 # Install a new npm package to a running container
-docker compose exec astro npm install [--options] <package_name>
+docker compose exec astro pnpm install [--options] <package_name>
 
 # Or install npm package locally and rebuild the docker images
-cd astro && npm install [--options] <package_name> && cd ../
+cd astro && pnpm install [--options] <package_name> && cd ../
 docker compose down --volumes
 docker compose up --build
 ```
@@ -121,7 +121,7 @@ docker compose up --build
 
 ```sh
 # Create a new migration
-docker compose exec astro npm run prisma migrate dev -- --name <migration_name>
+docker compose exec astro pnpm run prisma migrate dev -- --name <migration_name>
 ```
 
 ### Prisma Studio
@@ -144,8 +144,8 @@ Connect to the PostgreSQL with development environment credentials:
 
 ### Development with Visual Studio Code
 
-Visual Studio Code will output typescript errors if you have not installed all the required npm packages locally. For that reason `npm install` has to be ran after new npm package(s) has been installed inside the corresponding docker container.
+Visual Studio Code will output typescript errors if you have not installed all the required npm packages locally. For that reason `pnpm install` has to be ran after new npm package(s) has been installed inside the corresponding docker container.
 
-After cloning this repository `npm install` must be run on astro folder before using Docker Compose -commands. This ensures that the astro/node_modules folder gets right permissions for you to update it's contents. If `docker compose up` is ran before installing npm dependencies, you will get permission error when you try to install the dependencies locally on your machine afterwards.
+After cloning this repository `pnpm install` must be run on astro folder before using Docker Compose -commands. This ensures that the astro/node_modules folder gets right permissions for you to update it's contents. If `docker compose up` is ran before installing npm dependencies, you will get permission error when you try to install the dependencies locally on your machine afterwards.
 
-Also when a new migration is generated on the docker container, the prisma client has to be generated locally by running `npm run prisma generate` for new typings to be available in VS Code.
+Also when a new migration is generated on the docker container, the prisma client has to be generated locally by running `pnpm run prisma generate` for new typings to be available in VS Code.

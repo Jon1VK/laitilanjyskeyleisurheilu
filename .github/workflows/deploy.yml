@@ -11,10 +11,15 @@ jobs:
         working-directory: astro
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: pnpm/action-setup@v4
         with:
-          node-version: "16"
-      - run: npm ci
-      - run: npm run prisma migrate deploy
+          version: 12.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+          cache-dependency-path: astro/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run prisma migrate deploy
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
