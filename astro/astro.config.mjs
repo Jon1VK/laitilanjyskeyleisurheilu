@@ -27,6 +27,8 @@ export default defineConfig({
     host: true,
   },
   redirects: {
+    "/seuraennatykset/pojat-14": "/seuraennatykset/miehet-14",
+    "/seuraennatykset/tytot-14": "/seuraennatykset/naiset-14",
     "/seuraennatykset/pojat-15": "/seuraennatykset/miehet-15",
     "/seuraennatykset/tytot-15": "/seuraennatykset/naiset-15",
   },
