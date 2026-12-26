@@ -27,6 +27,7 @@ const TITLEIZED_SLUGS = new Map([
   ["1000m-kavely", "1000m kävely"],
   ["2000m-kavely", "2000m kävely"],
   ["3000m-kavely", "3000m kävely"],
+  ["5000m-kavely", "5000m kävely"],
   ["10km-kavely", "10km kävely"],
   ["20km-kavely", "20km kävely"],
   ["50km-kavely", "50km kävely"],
