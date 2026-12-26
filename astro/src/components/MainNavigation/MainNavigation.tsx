@@ -63,15 +63,15 @@ const LaptopMainNavigation = () => {
             Ennätykset <HiSolidChevronDown class="ml-2 h-6 w-6" />
           </button>
           <div
-            class={`absolute left-1/2 z-10 mt-4 grid w-screen max-w-2xl -translate-x-1/2 grid-flow-col-dense grid-cols-4 overflow-hidden rounded-lg bg-white p-5 font-sans shadow-lg ring-black/5 transition focus-within:translate-y-0 focus-within:opacity-100 ${recordsNavVisibilityStyle()}`}
+            class={`absolute left-1/2 z-10 mt-4 grid w-screen max-w-4xl -translate-x-1/2 grid-flow-col-dense grid-cols-5 overflow-hidden rounded-lg bg-white p-5 font-sans shadow-lg ring-black/5 transition focus-within:translate-y-0 focus-within:opacity-100 ${recordsNavVisibilityStyle()}`}
           >
-            <div class="col-span-3 mb-3 ml-3 font-semibold text-blue-700">
+            <div class="col-span-4 mb-3 ml-3 font-semibold text-blue-700">
               Seuraennätykset
             </div>
             <For each={GENDERS}>
               {(gender) => (
                 <div class="row-start-2">
-                  <div class="mb-3 ml-3 font-semibold text-blue-700">
+                  <div class="sr-only mb-3 ml-3 font-semibold text-blue-700">
                     {gender}
                   </div>
                   <ul
@@ -85,7 +85,7 @@ const LaptopMainNavigation = () => {
                             href={`/seuraennatykset/${parameterize(
                               league
                             )}#main`}
-                            class="block rounded-md px-3 py-2 hover:bg-gray-50 hover:text-gray-900"
+                            class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-gray-50 hover:text-gray-900"
                           >
                             {league}
                           </a>
@@ -100,7 +100,9 @@ const LaptopMainNavigation = () => {
               Kenttäennätykset
             </div>
             <div>
-              <div class="mb-3 ml-3 font-semibold text-blue-700">Aikuiset</div>
+              <div class="sr-only mb-3 ml-3 font-semibold text-blue-700">
+                Aikuiset
+              </div>
               <div class="row-start-2">
                 <ul
                   class="space-y-1 text-base font-medium text-gray-500"

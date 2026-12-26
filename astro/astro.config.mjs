@@ -26,4 +26,8 @@ export default defineConfig({
   server: {
     host: true,
   },
+  redirects: {
+    "/seuraennatykset/pojat-15": "/seuraennatykset/miehet-15",
+    "/seuraennatykset/tytot-15": "/seuraennatykset/naiset-15",
+  },
 });
