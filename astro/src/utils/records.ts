@@ -111,8 +111,8 @@ export const LEAGUES_BY_GENDER: Record<Gender, League[]> = {
     "Naiset 15",
     "Naiset 14",
   ],
-  Pojat: ["Pojat 9", "Pojat 10", "Pojat 11", "Pojat 12", "Pojat 13"],
-  Tytöt: ["Tytöt 9", "Tytöt 10", "Tytöt 11", "Tytöt 12", "Tytöt 13"],
+  Pojat: ["Pojat 13", "Pojat 12", "Pojat 11", "Pojat 10", "Pojat 9"],
+  Tytöt: ["Tytöt 13", "Tytöt 12", "Tytöt 11", "Tytöt 10", "Tytöt 9"],
 };
 
 export const EVENTS_BY_LEAGUE: Record<League, RecordEvent[]> = {
